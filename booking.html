@@ -1,0 +1,452 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>出張マッサージ 予約フォーム</title>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+JP:wght@300;400;500&family=Noto+Sans+JP:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f7f4ef;--w:#fff;--warm:#ede8df;--bdr:#d8d0c2;--bdf:#8a7560;--tx:#2c2416;--mu:#7a6e60;--dm:#b0a595;--ac:#6b5c3e;--acl:rgba(107,92,62,0.1);--gn:#3a6b47;--gnb:rgba(58,107,71,0.1);--am:#7a5c1e;--amb:rgba(122,92,30,0.12);--er:#c0392b;--erb:rgba(192,57,43,0.07);--ra:10px;--sh:0 1px 12px rgba(44,36,22,0.08);}
+*{margin:0;padding:0;box-sizing:border-box;}
+body{font-family:"Noto Sans JP",sans-serif;background:var(--bg);color:var(--tx);font-weight:300;font-size:14px;line-height:1.7;}
+.hdr{background:var(--ac);text-align:center;padding:34px 22px 42px;color:#fff;}
+.hdr-t{font-family:"Noto Serif JP",serif;font-size:25px;font-weight:300;letter-spacing:4px;}
+.hdr-s{font-size:10px;letter-spacing:3px;color:rgba(255,255,255,0.6);margin-top:5px;text-transform:uppercase;}
+.wrap{max-width:620px;margin:0 auto;padding:36px 22px 56px;}
+/* 営業時間 */
+.hbx{background:rgba(107,92,62,0.07);border:1px solid rgba(107,92,62,0.2);border-radius:8px;padding:11px 14px;margin-bottom:18px;}
+.hbx-t{font-size:12px;color:var(--ac);font-weight:400;margin-bottom:7px;}
+.hgrd{display:grid;grid-template-columns:repeat(7,1fr);gap:3px;}
+.hd{text-align:center;padding:4px 1px;border-radius:5px;}
+.hd .dn{font-size:10px;color:var(--mu);}
+.hd .dt{font-size:10px;color:var(--ac);line-height:1.4;}
+.hd.sun .dn{color:#ef4444;}
+.hd.sat .dn{color:#3b82f6;}
+/* Top links */
+.tlnks{display:flex;gap:9px;flex-wrap:wrap;margin-bottom:18px;}
+.lnk{flex:1;min-width:130px;display:flex;align-items:center;gap:9px;padding:11px 14px;background:var(--w);border:1px solid var(--bdr);border-radius:var(--ra);cursor:pointer;transition:all .18s;box-shadow:var(--sh);}
+.lnk:hover{border-color:var(--ac);background:var(--acl);}
+.lnk .li{font-size:18px;}
+.lnk .lt{font-size:12px;font-weight:400;color:var(--tx);}
+.lnk .ls{font-size:10px;color:var(--mu);}
+/* Notice */
+.ntc{background:var(--amb);border:1px solid rgba(122,92,30,0.25);border-radius:var(--ra);padding:11px 15px;font-size:12px;color:var(--am);margin-bottom:20px;line-height:1.6;}
+/* Section */
+.stl{font-family:"Noto Serif JP",serif;font-size:16px;font-weight:400;color:var(--ac);padding-bottom:8px;border-bottom:1px solid var(--bdr);margin-bottom:18px;margin-top:30px;letter-spacing:1px;}
+.stl:first-of-type{margin-top:0;}
+/* Form */
+.fg{margin-bottom:16px;}
+.fl{display:block;font-size:11px;letter-spacing:1px;color:var(--mu);margin-bottom:6px;}
+.req{color:var(--er);margin-left:2px;}
+.fi{width:100%;padding:10px 13px;border:1px solid var(--bdr);border-radius:8px;background:var(--w);font-family:"Noto Sans JP",sans-serif;font-size:14px;font-weight:300;color:var(--tx);outline:none;transition:border-color .15s,box-shadow .15s;}
+.fi:focus{border-color:var(--bdf);box-shadow:0 0 0 3px rgba(138,117,96,0.12);}
+.fi::placeholder{color:var(--dm);}
+textarea.fi{resize:vertical;min-height:86px;}
+.fi.err{border-color:var(--er)!important;background:var(--erb);}
+.em{display:none;font-size:11px;color:var(--er);margin-top:4px;}
+.em.show{display:block;}
+.frow{display:flex;gap:11px;}
+.frow .fg{flex:1;}
+/* Radio */
+.rg{display:flex;flex-direction:column;gap:7px;}
+.ro{display:flex;align-items:center;gap:9px;padding:10px 13px;border:1px solid var(--bdr);border-radius:8px;background:var(--w);cursor:pointer;transition:all .15s;font-size:14px;}
+.ro:hover{border-color:var(--bdf);}
+.ro.sel{border-color:var(--ac);background:var(--acl);}
+.ro.err{border-color:var(--er);background:var(--erb);}
+.ro input[type=radio]{accent-color:var(--ac);width:14px;height:14px;}
+.oi{margin-top:5px;padding:7px 10px;border:1px solid var(--bdr);border-radius:6px;background:var(--w);font-family:"Noto Sans JP",sans-serif;font-size:12px;width:100%;outline:none;color:var(--tx);}
+/* Section3 */
+.s3{background:rgba(107,92,62,0.06);border:1px solid rgba(107,92,62,0.2);border-radius:var(--ra);padding:16px;margin-top:-7px;margin-bottom:16px;}
+.s3n{font-size:12px;color:var(--mu);margin-bottom:11px;line-height:1.6;}
+/* Error banner */
+.eb{display:none;background:var(--erb);border:1px solid rgba(192,57,43,0.3);border-radius:8px;padding:11px 14px;font-size:12px;color:var(--er);margin-bottom:16px;line-height:1.9;}
+.eb.show{display:block;}
+/* Confirm */
+.cb{background:var(--w);border:1px solid var(--bdr);border-radius:var(--ra);padding:18px 20px;margin-bottom:20px;display:none;box-shadow:var(--sh);}
+.cb.vis{display:block;}
+.cr{display:flex;justify-content:space-between;padding:7px 0;border-bottom:1px solid var(--warm);font-size:13px;}
+.cr:last-child{border-bottom:none;}
+.ck{color:var(--mu);}
+.cv{font-weight:400;text-align:right;max-width:60%;}
+.sbtn{width:100%;padding:14px;background:var(--ac);color:#fff;border:none;border-radius:8px;font-family:"Noto Sans JP",sans-serif;font-size:14px;font-weight:400;letter-spacing:2px;cursor:pointer;transition:background .2s;margin-top:6px;}
+.sbtn:hover{background:#4a3f2c;}
+/* Success */
+.succ{display:none;text-align:center;padding:54px 0;}
+.succ.vis{display:block;}
+.sic{width:56px;height:56px;border-radius:50%;background:var(--gnb);border:1px solid var(--gn);display:flex;align-items:center;justify-content:center;font-size:20px;margin:0 auto 17px;color:var(--gn);}
+.sttl{font-family:"Noto Serif JP",serif;font-size:21px;font-weight:400;color:var(--ac);margin-bottom:10px;}
+.smsg{font-size:13px;color:var(--mu);line-height:1.8;margin-bottom:26px;}
+.rbtn{padding:9px 24px;background:none;border:1px solid var(--ac);border-radius:6px;font-family:"Noto Sans JP",sans-serif;font-size:12px;color:var(--ac);cursor:pointer;}
+.rbtn:hover{background:var(--ac);color:#fff;}
+/* Overlay */
+.ov{display:none;position:fixed;inset:0;background:rgba(44,36,22,0.55);z-index:200;align-items:center;justify-content:center;padding:13px;}
+.ov.open{display:flex;}
+.modal{background:var(--w);border-radius:16px;padding:0;width:480px;max-width:96vw;max-height:92vh;overflow-y:auto;box-shadow:0 8px 48px rgba(44,36,22,0.24);}
+.mhd{background:var(--ac);display:flex;align-items:center;justify-content:space-between;padding:12px 16px;border-radius:16px 16px 0 0;}
+.mhdt{font-family:"Noto Serif JP",serif;color:#fff;font-size:15px;letter-spacing:2px;}
+.mxb{background:none;border:1px solid rgba(255,255,255,0.4);color:#fff;border-radius:50%;width:26px;height:26px;cursor:pointer;font-size:13px;}
+/* 料金表 */
+.pcrd{background:var(--ac);color:#fff;padding:20px 20px 13px;border-radius:16px 16px 0 0;}
+.pttl{font-family:"Noto Serif JP",serif;font-size:18px;font-weight:400;letter-spacing:3px;margin-bottom:3px;}
+.psub{font-size:10px;letter-spacing:2px;color:rgba(255,255,255,0.6);text-transform:uppercase;}
+.pbdy{padding:13px 17px 17px;}
+.pr{display:flex;align-items:center;justify-content:space-between;padding:10px 13px;border-radius:7px;margin-bottom:4px;}
+.pr:hover{background:var(--warm);}
+.pnm{font-size:13px;font-weight:400;}
+.pyn{font-family:"Noto Serif JP",serif;font-size:18px;color:var(--ac);font-weight:500;}
+.pyn span{font-size:11px;color:var(--mu);font-family:"Noto Sans JP",sans-serif;font-weight:300;margin-left:2px;}
+.pdiv{height:1px;background:var(--bdr);margin:9px 0;}
+.pnt{background:var(--amb);border:1px solid rgba(122,92,30,0.2);border-radius:7px;padding:8px 12px;font-size:11px;color:var(--am);line-height:1.7;margin-top:6px;}
+@media(max-width:560px){.frow{flex-direction:column;}.tlnks{flex-direction:column;}}
+</style>
+</head>
+<body>
+<div class="hdr">
+  <div class="hdr-t">出張マッサージ 予約</div>
+  <div class="hdr-s">Relaxation &amp; Healing</div>
+</div>
+<div class="wrap">
+  <div id="form-area">
+    <div class="hbx">
+      <div class="hbx-t">営業時間</div>
+      <div class="hgrd">
+        <div class="hd sun"><div class="dn">日</div><div class="dt">10:00〜22:00</div></div>
+        <div class="hd"><div class="dn">月</div><div class="dt">9:30〜</div></div>
+        <div class="hd"><div class="dn">火</div><div class="dt">18:30〜</div></div>
+        <div class="hd"><div class="dn">水</div><div class="dt">21:30〜</div></div>
+        <div class="hd"><div class="dn">木</div><div class="dt">18:30〜</div></div>
+        <div class="hd"><div class="dn">金</div><div class="dt">23:00〜</div></div>
+        <div class="hd sat"><div class="dn">土</div><div class="dt">10:00〜22:00</div></div>
+      </div>
+    </div>
+    <div class="ntc">場合によってマッサージができない時間帯がございます。ご了承ください。</div>
+    <div class="tlnks">
+      <div class="lnk" onclick="openCal()">
+        <span class="li">📅</span>
+        <div><div class="lt">予約カレンダー</div><div class="ls">空き状況を確認</div></div>
+      </div>
+      <div class="lnk" onclick="openPrice()">
+        <span class="li">💴</span>
+        <div><div class="lt">料金表を見る</div><div class="ls">券種・価格一覧</div></div>
+      </div>
+    </div>
+    <div class="eb" id="ebanner"></div>
+    <div class="stl">お客様情報</div>
+    <div class="fg">
+      <label class="fl">メールアドレス<span class="req">*</span></label>
+      <input type="email" class="fi" id="f-email" placeholder="example@email.com" oninput="cfe('email')">
+      <div class="em" id="err-email">正しいメールアドレスの形式で入力してください</div>
+    </div>
+    <div class="frow">
+      <div class="fg">
+        <label class="fl">お名前<span class="req">*</span></label>
+        <input type="text" class="fi" id="f-name" placeholder="山田 花子" oninput="cfe('name');uc()">
+        <div class="em" id="err-name">お名前を入力してください</div>
+      </div>
+      <div class="fg">
+        <label class="fl">フリガナ<span class="req">*</span></label>
+        <input type="text" class="fi" id="f-kana" placeholder="ヤマダ ハナコ" oninput="cfe('kana')">
+        <div class="em" id="err-kana">フリガナを入力してください</div>
+      </div>
+    </div>
+    <div class="stl">ご希望日時</div>
+    <div class="frow">
+      <div class="fg">
+        <label class="fl">年月日<span class="req">*</span></label>
+        <input type="date" class="fi" id="f-date" oninput="onD()">
+        <div class="em" id="err-date">日付を選択してください</div>
+      </div>
+      <div class="fg">
+        <label class="fl">時刻（8:00〜22:00）<span class="req">*</span></label>
+        <input type="time" class="fi" id="f-time" oninput="cfe('time');uc()">
+        <div class="em" id="err-time">有効な時刻を入力してください（過去の時刻は不可）</div>
+      </div>
+    </div>
+    <div class="stl">マッサージの場所</div>
+    <div class="fg">
+      <div class="rg" id="rg-place">
+        <label class="ro" onclick="sr('place','寝室',this)"><input type="radio" name="place" value="寝室"> 寝室</label>
+        <label class="ro" onclick="sr('place','和室',this)"><input type="radio" name="place" value="和室"> 和室</label>
+        <label class="ro" onclick="sr('place','ソファー',this)"><input type="radio" name="place" value="ソファー"> ソファー</label>
+        <label class="ro" onclick="sr('place','リビング',this)"><input type="radio" name="place" value="リビング"> リビング</label>
+        <label class="ro" onclick="sr('place','その他',this)"><input type="radio" name="place" value="その他"> その他
+          <input type="text" class="oi" id="place-other" placeholder="ご記入ください" onclick="event.stopPropagation()" style="display:none"></label>
+      </div>
+      <div class="em" id="err-place">場所を選択してください</div>
+    </div>
+    <div class="stl">購入券</div>
+    <div class="fg">
+      <div class="rg" id="rg-ticket">
+        <label class="ro" onclick="sr('ticket','5分券',this);s3(false)"><input type="radio" name="ticket" value="5分券"> 5分券</label>
+        <label class="ro" onclick="sr('ticket','10分券',this);s3(false)"><input type="radio" name="ticket" value="10分券"> 10分券</label>
+        <label class="ro" onclick="sr('ticket','15分券',this);s3(false)"><input type="radio" name="ticket" value="15分券"> 15分券</label>
+        <label class="ro" onclick="sr('ticket','20分券',this);s3(false)"><input type="radio" name="ticket" value="20分券"> 20分券</label>
+        <label class="ro" onclick="sr('ticket','回数券',this);s3(true)"><input type="radio" name="ticket" value="回数券"> 回数券</label>
+        <label class="ro" onclick="sr('ticket','無料券',this);s3(false)"><input type="radio" name="ticket" value="無料券"> 無料券</label>
+        <label class="ro" onclick="sr('ticket','その他',this);s3(false)"><input type="radio" name="ticket" value="その他"> その他
+          <input type="text" class="oi" id="ticket-other" placeholder="ご記入ください" onclick="event.stopPropagation()" style="display:none"></label>
+      </div>
+      <div class="em" id="err-ticket">購入券を選択してください</div>
+    </div>
+    <div class="s3" id="s3box" style="display:none">
+      <div class="stl" style="margin-top:0">回数券をご購入のお客様へ</div>
+      <div class="s3n">回数券を購入した場合は、原則当日中のマッサージのお支払い方法は回数券のみとなります。</div>
+      <label class="fl">今回ご利用の時間<span class="req">*</span></label>
+      <div class="rg" id="rg-duration">
+        <label class="ro" onclick="sr('duration','5分',this)"><input type="radio" name="duration" value="5分"> 5分</label>
+        <label class="ro" onclick="sr('duration','10分',this)"><input type="radio" name="duration" value="10分"> 10分</label>
+        <label class="ro" onclick="sr('duration','15分',this)"><input type="radio" name="duration" value="15分"> 15分</label>
+        <label class="ro" onclick="sr('duration','20分',this)"><input type="radio" name="duration" value="20分"> 20分</label>
+        <label class="ro" onclick="sr('duration','マッサージはしない',this)"><input type="radio" name="duration" value="マッサージはしない"> マッサージはしない</label>
+        <label class="ro" onclick="sr('duration','その他',this)"><input type="radio" name="duration" value="その他"> その他
+          <input type="text" class="oi" id="duration-other" placeholder="ご記入ください" onclick="event.stopPropagation()" style="display:none"></label>
+      </div>
+      <div class="em" id="err-duration">ご利用時間を選択してください</div>
+    </div>
+    <div class="stl">備考</div>
+    <div class="fg"><textarea class="fi" id="f-note" placeholder="ない場合は「特になし」などご記入ください"></textarea></div>
+    <div id="pay-wrap">
+      <div class="stl">お支払い方法</div>
+      <div class="fg">
+        <div class="rg" id="rg-pay">
+          <label class="ro" onclick="sr('pay','paypay',this)"><input type="radio" name="pay" value="paypay"> PayPay</label>
+          <label class="ro" onclick="sr('pay','現金',this)"><input type="radio" name="pay" value="現金"> 現金</label>
+          <label class="ro" onclick="sr('pay','回数券',this)"><input type="radio" name="pay" value="回数券"> 回数券</label>
+          <label class="ro" onclick="sr('pay','クーポンorギフト',this)"><input type="radio" name="pay" value="クーポンorギフト"> クーポン / ギフト</label>
+          <label class="ro" onclick="sr('pay','その他',this)"><input type="radio" name="pay" value="その他"> その他
+            <input type="text" class="oi" id="pay-other" placeholder="ご記入ください" onclick="event.stopPropagation()" style="display:none"></label>
+        </div>
+        <div class="em" id="err-pay">お支払い方法を選択してください</div>
+      </div>
+    </div>
+    <div class="cb" id="cbox">
+      <div style="font-size:11px;letter-spacing:1px;color:var(--mu);margin-bottom:10px;">ご入力内容の確認</div>
+      <div class="cr"><span class="ck">氏名</span><span class="cv" id="c-name"></span></div>
+      <div class="cr"><span class="ck">日時</span><span class="cv" id="c-date"></span></div>
+      <div class="cr"><span class="ck">場所</span><span class="cv" id="c-place"></span></div>
+      <div class="cr"><span class="ck">購入券</span><span class="cv" id="c-ticket"></span></div>
+      <div class="cr" id="c-dur-row"><span class="ck">ご利用時間</span><span class="cv" id="c-dur"></span></div>
+      <div class="cr"><span class="ck">支払い</span><span class="cv" id="c-pay"></span></div>
+    </div>
+    <button class="sbtn" onclick="doSubmit()">予約を送信する</button>
+  </div>
+  <div class="succ" id="succ">
+    <div class="sic">✓</div>
+    <div class="sttl">ご予約を承りました</div>
+    <div class="smsg" id="succ-msg"></div>
+    <button class="rbtn" onclick="doReset()">別の日程を予約する</button>
+  </div>
+</div>
+
+<!-- 料金表モーダル -->
+<div class="ov" id="price-ov" onclick="if(event.target===this)this.classList.remove('open')">
+  <div class="modal">
+    <div class="pcrd">
+      <div style="display:flex;align-items:center;justify-content:space-between;">
+        <div><div class="pttl">料金表</div><div class="psub">Massage Price List</div></div>
+        <button class="mxb" onclick="document.getElementById('price-ov').classList.remove('open')">✕</button>
+      </div>
+    </div>
+    <div class="pbdy">
+      <div style="font-size:10px;letter-spacing:1.5px;color:var(--mu);margin-bottom:7px;">通常券</div>
+      <div class="pr"><div class="pnm">5分</div><div class="pyn">8<span>円</span></div></div>
+      <div class="pr"><div class="pnm">10分</div><div class="pyn">15<span>円</span></div></div>
+      <div class="pr"><div class="pnm">15分</div><div class="pyn">23<span>円</span></div></div>
+      <div class="pr"><div class="pnm">20分</div><div class="pyn">30<span>円</span></div></div>
+      <div class="pdiv"></div>
+      <div style="font-size:10px;letter-spacing:1.5px;color:var(--mu);margin-bottom:7px;">回数券</div>
+      <div class="pr"><div class="pnm">回数券（60分相当）</div><div class="pyn">70<span>円</span></div></div>
+      <div class="pnt">回数券は当日のお支払いは回数券のみとなります。<br>無料券・クーポンは別途ご案内。料金はすべて税込です。</div>
+    </div>
+  </div>
+</div>
+
+<!-- カレンダーモーダル -->
+<div class="ov" id="cal-ov" onclick="if(event.target===this)this.classList.remove('open')">
+  <div class="modal" style="width:660px;">
+    <div class="mhd">
+      <span class="mhdt">予約カレンダー</span>
+      <button class="mxb" onclick="document.getElementById('cal-ov').classList.remove('open')">✕</button>
+    </div>
+    <div id="cal-body" style="padding:13px;max-height:74vh;overflow-y:auto;"></div>
+  </div>
+</div>
+
+<script>
+var sel={};
+var calY,calM;
+var DM={"5分券":5,"5分":5,"10分券":10,"10分":10,"15分券":15,"15分":15,"20分券":20,"20分":20,"回数券":60};
+
+function sr(g,val,el){
+  sel[g]=val;
+  document.querySelectorAll("input[name='"+g+"']").forEach(function(r){r.closest(".ro").classList.remove("sel","err");});
+  el.classList.add("sel");
+  var oe=document.getElementById(g+"-other");
+  if(oe)oe.style.display=val==="その他"?"block":"none";
+  var em=document.getElementById("err-"+g);if(em)em.classList.remove("show");
+  uc();
+}
+function s3(show){
+  document.getElementById("s3box").style.display=show?"block":"none";
+  document.getElementById("pay-wrap").style.display=show?"none":"";
+}
+function gv(g){
+  if(sel[g]==="その他"){var e=document.getElementById(g+"-other");return e?e.value.trim()||"その他":"その他";}
+  return sel[g]||"";
+}
+function pad(n){return String(n).padStart(2,"0");}
+function vEmail(v){return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v);}
+function isToday(){
+  var d=document.getElementById("f-date").value;if(!d)return false;
+  var n=new Date();
+  return d===n.getFullYear()+"-"+pad(n.getMonth()+1)+"-"+pad(n.getDate());
+}
+function vTime(v){
+  if(!v)return false;
+  var p=v.split(":");var h=parseInt(p[0]);var m=parseInt(p[1]);
+  if(h<8||h>22||(h===22&&m>0))return false;
+  if(isToday()){var n=new Date();if(h*60+m<=n.getHours()*60+n.getMinutes())return false;}
+  return true;
+}
+function cfe(id){
+  var em=document.getElementById("err-"+id);if(em)em.classList.remove("show");
+  var fi=document.getElementById("f-"+id);if(fi)fi.classList.remove("err");
+  document.getElementById("ebanner").classList.remove("show");
+}
+function sfe(id){
+  var em=document.getElementById("err-"+id);if(em)em.classList.add("show");
+  var fi=document.getElementById("f-"+id);if(fi)fi.classList.add("err");
+}
+function sre(g){
+  var em=document.getElementById("err-"+g);if(em)em.classList.add("show");
+  document.querySelectorAll("input[name='"+g+"']").forEach(function(r){r.closest(".ro").classList.add("err");});
+}
+function onD(){
+  cfe("date");uc();
+  var t=document.getElementById("f-time");
+  if(isToday()){var n=new Date();t.setAttribute("min",pad(n.getHours())+":"+pad(n.getMinutes()));}
+  else t.setAttribute("min","08:00");
+}
+function uc(){
+  var name=document.getElementById("f-name").value;
+  var date=document.getElementById("f-date").value;
+  var time=document.getElementById("f-time").value;
+  if(!name&&!date){document.getElementById("cbox").classList.remove("vis");return;}
+  document.getElementById("c-name").textContent=name||"—";
+  document.getElementById("c-date").textContent=date&&time?date+" "+time:date||"—";
+  document.getElementById("c-place").textContent=gv("place")||"—";
+  document.getElementById("c-ticket").textContent=gv("ticket")||"—";
+  document.getElementById("c-pay").textContent=gv("pay")||(gv("ticket")==="回数券"?"回数券（当日）":"—");
+  var dr=document.getElementById("c-dur-row");
+  if(gv("ticket")==="回数券"){dr.style.display="";document.getElementById("c-dur").textContent=gv("duration")||"—";}
+  else dr.style.display="none";
+  document.getElementById("cbox").classList.add("vis");
+}
+function doSubmit(){
+  var email=document.getElementById("f-email").value.trim();
+  var name=document.getElementById("f-name").value.trim();
+  var kana=document.getElementById("f-kana").value.trim();
+  var date=document.getElementById("f-date").value;
+  var time=document.getElementById("f-time").value;
+  var place=gv("place"),ticket=gv("ticket");
+  var isK=ticket==="回数券";
+  var duration=isK?gv("duration"):"";
+  var pay=isK?"回数券":gv("pay");
+  var note=document.getElementById("f-note").value.trim();
+  var errs=[];
+  if(!email||!vEmail(email)){sfe("email");errs.push("メールアドレスの形式が正しくありません");}
+  if(!name){sfe("name");errs.push("お名前が未入力です");}
+  if(!kana){sfe("kana");errs.push("フリガナが未入力です");}
+  if(!date){sfe("date");errs.push("日付が選択されていません");}
+  if(!time||!vTime(time)){sfe("time");errs.push("時刻が無効です（8:00〜22:00、過去時刻不可）");}
+  if(!place){sre("place");errs.push("場所が選択されていません");}
+  if(!ticket){sre("ticket");errs.push("購入券が選択されていません");}
+  if(isK&&!duration){sre("duration");errs.push("ご利用時間が選択されていません");}
+  if(!isK&&!pay){sre("pay");errs.push("お支払い方法が選択されていません");}
+  if(errs.length){
+    var b=document.getElementById("ebanner");
+    b.innerHTML="以下を確認してください:<br>・"+errs.join("<br>・");
+    b.classList.add("show");b.scrollIntoView({behavior:"smooth",block:"center"});return;
+  }
+  var list=JSON.parse(localStorage.getItem("massage_reservations")||"[]");
+  var nid=parseInt(localStorage.getItem("massage_next_id")||"100");
+  list.unshift({id:nid,email:email,name:name,kana:kana,date:date,time:time,place:place,ticket:ticket,duration:duration,pay:pay,note:note,status:"new",adminNote:"",createdAt:new Date().toISOString()});
+  localStorage.setItem("massage_reservations",JSON.stringify(list));
+  localStorage.setItem("massage_next_id",String(nid+1));
+  document.getElementById("succ-msg").innerHTML=date+" "+time+"〜<br>場所:"+place+" 券種:"+ticket+"<br>ご連絡をお待ちください。";
+  document.getElementById("form-area").style.display="none";
+  document.getElementById("succ").classList.add("vis");
+}
+function doReset(){
+  ["f-email","f-name","f-kana","f-date","f-time","f-note","place-other","ticket-other","pay-other","duration-other"].forEach(function(id){var e=document.getElementById(id);if(e)e.value="";});
+  Object.keys(sel).forEach(function(k){delete sel[k];});
+  document.querySelectorAll(".ro").forEach(function(e){e.classList.remove("sel","err");});
+  document.querySelectorAll(".oi").forEach(function(e){e.style.display="none";});
+  document.querySelectorAll(".em").forEach(function(e){e.classList.remove("show");});
+  document.querySelectorAll(".fi").forEach(function(e){e.classList.remove("err");});
+  document.getElementById("s3box").style.display="none";
+  document.getElementById("pay-wrap").style.display="";
+  document.getElementById("cbox").classList.remove("vis");
+  document.getElementById("ebanner").classList.remove("show");
+  document.getElementById("form-area").style.display="";
+  document.getElementById("succ").classList.remove("vis");
+  initDate();
+}
+function openPrice(){document.getElementById("price-ov").classList.add("open");}
+function openCal(){
+  document.getElementById("cal-ov").classList.add("open");
+  var n=new Date();calY=n.getFullYear();calM=n.getMonth();renderCal();
+}
+function addMin(t,m){var p=t.split(":");var tot=parseInt(p[0])*60+parseInt(p[1])+m;return pad(Math.floor(tot/60))+":"+pad(tot%60);}
+function pad(n){return String(n).padStart(2,"0");}
+function renderCal(){
+  var res=JSON.parse(localStorage.getItem("massage_reservations")||"[]").filter(function(r){return r.status!=="cancel";});
+  var first=new Date(calY,calM,1),last=new Date(calY,calM+1,0),today=new Date();
+  var byD={};
+  res.forEach(function(r){
+    if(!r.date)return;var p=r.date.split("-");
+    var y=parseInt(p[0]),mo=parseInt(p[1]),d=parseInt(p[2]);
+    if(y===calY&&mo===calM+1){if(!byD[d])byD[d]=[];byD[d].push(r);}
+  });
+  var html="<div style='display:flex;align-items:center;justify-content:space-between;margin-bottom:9px;'>";
+  html+="<button onclick='calCM(-1)' style='padding:4px 10px;border:1px solid #d8d0c2;border-radius:5px;background:#fff;cursor:pointer;font-size:12px;'>◀</button>";
+  html+="<span style='font-family:\"Noto Serif JP\",serif;font-size:14px;color:#6b5c3e;'>"+calY+"年 "+(calM+1)+"月</span>";
+  html+="<button onclick='calCM(1)' style='padding:4px 10px;border:1px solid #d8d0c2;border-radius:5px;background:#fff;cursor:pointer;font-size:12px;'>▶</button></div>";
+  html+="<div style='display:grid;grid-template-columns:repeat(7,1fr);gap:1px;background:#d8d0c2;border-radius:8px;overflow:hidden;'>";
+  var dns=["日","月","火","水","木","金","土"];
+  dns.forEach(function(d,i){
+    var c=i===0?"#f87171":i===6?"#93c5fd":"rgba(255,255,255,0.8)";
+    html+="<div style='background:#6b5c3e;color:"+c+";text-align:center;padding:6px 2px;font-size:10px;'>"+d+"</div>";
+  });
+  for(var i=0;i<first.getDay();i++)html+="<div style='background:#f7f4ef;min-height:62px;'></div>";
+  for(var d=1;d<=last.getDate();d++){
+    var isT=d===today.getDate()&&calM===today.getMonth()&&calY===today.getFullYear();
+    var rl=byD[d]||[];
+    var chips="";
+    rl.slice(0,2).forEach(function(r){
+      var mn=DM[r.duration]||DM[r.ticket]||0;
+      var et=r.time&&mn?addMin(r.time,mn):r.time;
+      var ts=r.time?(et&&et!==r.time?r.time+"〜"+et:r.time):"";
+      chips+="<div style='font-size:9px;background:rgba(122,92,30,0.12);color:#7a5c1e;border-radius:3px;padding:1px 4px;margin-top:2px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;'>"+ts+"</div>";
+    });
+    if(rl.length>2)chips+="<div style='font-size:9px;color:#b0a595;padding-left:3px;'>+"+(rl.length-2)+"</div>";
+    html+="<div style='background:#fff;min-height:62px;padding:4px;"+(rl.length?"background:rgba(122,92,30,0.03);":"")+"'>";
+    html+="<div style='font-size:11px;width:19px;height:19px;display:flex;align-items:center;justify-content:center;"+(isT?"background:#6b5c3e;color:#fff;border-radius:50%;":"")+"'>"+d+"</div>";
+    html+=chips+"</div>";
+  }
+  html+="</div>";
+  document.getElementById("cal-body").innerHTML=html;
+}
+function calCM(d){
+  calM+=d;if(calM>11){calM=0;calY++;}if(calM<0){calM=11;calY--;}renderCal();
+}
+function initDate(){
+  var n=new Date();
+  document.getElementById("f-date").valueAsDate=n;
+  document.getElementById("f-date").setAttribute("min",n.getFullYear()+"-"+pad(n.getMonth()+1)+"-"+pad(n.getDate()));
+  document.getElementById("f-time").setAttribute("min","08:00");
+}
+initDate();
+</script>
+</body>
+</html>
